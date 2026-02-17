@@ -1,5 +1,5 @@
 #pragma once
-template< class T, T v >
+template< class T, T v>
 struct integral_constant {
     static constexpr T value = v;
     using value_type = T;
@@ -12,5 +12,5 @@ struct integral_constant {
     }
 };
 
-using true_type = std::integral_constant<bool, true>;
-using false_type = std::integral_constant<bool, false>;
+using true_type = integral_constant<bool, true>;
+using false_type = integral_constant<bool, false>;

@@ -1,17 +1,24 @@
 #include <mylib/type_traits.hpp>
-#include <iostream>
 
 static_assert(
-    std::is_same_v<remove_reference<int>::type,int>
+    is_same_v<remove_reference<int>::type,int>
 );
 
 static_assert(
-    std::is_same_v<remove_reference<int&>::type,int>
+    is_same_v<remove_reference<int&>::type,int>
 );
 
 static_assert(
-    std::is_same_v<remove_reference<int&&>::type,int>
+    is_same<remove_reference<int&&>::type,int>::value
 );
+
+static_assert(
+    is_pointer_v<const int*> &&
+    is_pointer_v<int*>
+);
+
+
+
 
 
 int main(void) {return 0;}
