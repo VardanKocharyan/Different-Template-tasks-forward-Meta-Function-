@@ -1,10 +1,11 @@
-/*#pragma once
-#include "mylib/type_traits/integral_constant.hpp"
-#include "mylib/type_traits/remove_cv.hpp"
+#pragma once
+//#include "mylib/type_traits/integral_constant.hpp"
+#include "mylib/type_traits/remove_cv_const_volatile.hpp"
+#include "mylib/type_traits/is_same.hpp"
 
 template<class T>
-struct is_void  : is_same_v<void, typename remove_cv<T>::type> {};
+struct is_void  : is_same<void, remove_cv_t<T>> {};
 
 template<class T>
-inline consexpr bool is_void_v = is_void<T>::value;
-*/
+inline constexpr bool is_void_v = is_void<T>::value;
+
